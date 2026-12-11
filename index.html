@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a34">
-  <title>Калькулятор конкурсного балла</title>
+  <title>Калькулятор конкурсного бала для вступу</title>
   <style>
     :root {
       color-scheme: dark;
@@ -243,29 +243,29 @@
   <main class="shell">
     <header class="topbar">
       <div>
-        <h1>Поступаем на программиста</h1>
-        <p class="subtitle">Луцк, ЛНТУ и ВНУ, поступление 2027. Посчитай свой конкурсный балл, сравни предметы на выбор и разберись, что значат названия специальностей.</p>
+        <h1>Вступ на ІТ-спеціальності</h1>
+        <p class="subtitle">Луцьк, ЛНТУ та ВНУ, вступ 2027. Порахуй конкурсний бал, порівняй предмети на вибір і дізнайся більше про спеціальності.</p>
       </div>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Переключить тему">Тема</button>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Змінити тему">Тема</button>
     </header>
 
-    <div class="notice"><strong>Важно.</strong> Правила 2027 года не утверждены. Все цифры взяты из кампании 2026 и показывают, как было. Перед подачей заявлений сверяй всё на официальных сайтах (ВНУ).</div>
+    <div class="notice"><strong>Важливо.</strong> Правила вступу 2027 року ще не затверджені. Наведені цифри — за вступною кампанією 2026 року. Перед поданням заяв перевіряй інформацію на офіційних сайтах університетів.</div>
 
-    <h2>Посчитай примерный балл</h2>
-    <p class="instructions">Введи свои баллы (от 100 до 200) по основным предметам и по одному или нескольким предметам на выбор. В примере уже указано 100: замени его на свой результат. Не сдавал предмет — оставь поле пустым. Калькулятор сравнит варианты и покажет, с каким предметом балл выше.</p>
-    <section class="card calculator" aria-label="Калькулятор">
+    <h2>Порахуй орієнтовний бал</h2>
+    <p class="instructions">Введи свої бали НМТ (від 100 до 200) з основних предметів і бал за один або кілька предметів на вибір. У прикладі вже вказано 100 — заміни на свій результат. Якщо не складав предмет, залиш поле порожнім. Калькулятор порівняє варіанти й покаже, з яким предметом бал вищий.</p>
+    <section class="card calculator" aria-label="Калькулятор конкурсного бала">
       <div class="top-fields">
         <div class="field">
-          <label for="profile">Специальность</label>
+          <label for="profile">Спеціальність</label>
           <select id="profile">
-            <option value="0.3,0.3,0.2,0.2,Математика">Математика (ЕГЭ)</option>
-            <option value="0.4,0.3,0.2,0.1,Физика">Физика</option>
-            <option value="0.35,0.25,0.2,0.2,Информатика">Информатика</option>
-            <option value="0.3,0.2,0.3,0.2,История">История Украины</option>
+            <option value="0.3,0.3,0.2,0.2,Математика">Математика (НМТ)</option>
+            <option value="0.4,0.3,0.2,0.1,Фізика">Фізика</option>
+            <option value="0.35,0.25,0.2,0.2,Інформатика">Інформатика</option>
+            <option value="0.3,0.2,0.3,0.2,Історія">Історія України</option>
           </select>
         </div>
         <div class="field">
-          <label for="scoreUkr">Украинский язык</label>
+          <label for="scoreUkr">Українська мова</label>
           <input id="scoreUkr" type="number" min="100" max="200" value="100" inputmode="numeric">
         </div>
         <div class="field">
@@ -273,7 +273,7 @@
           <input id="scoreMath" type="number" min="100" max="200" value="100" inputmode="numeric">
         </div>
         <div class="field">
-          <label for="scoreHistory">История Украины</label>
+          <label for="scoreHistory">Історія України</label>
           <input id="scoreHistory" type="number" min="100" max="200" value="100" inputmode="numeric">
         </div>
       </div>
@@ -281,50 +281,50 @@
       <table class="table">
         <thead>
           <tr>
-            <th>Предмет на выбор</th>
-            <th>Вес предмета</th>
-            <th>Твой балл</th>
-            <th>Примерный итог</th>
+            <th>Предмет на вибір</th>
+            <th>Вага предмета</th>
+            <th>Твій бал</th>
+            <th>Орієнтовний бал</th>
           </tr>
         </thead>
         <tbody>
-          <tr data-weight="0.4" data-name="Физика">
-            <td>Физика</td><td class="weight">0,4</td><td><input class="optional-score" type="number" min="100" max="200" value="100" inputmode="numeric"></td><td class="subject-score">100,0</td>
+          <tr data-weight="0.4" data-name="Фізика">
+            <td>Фізика</td><td class="weight">0,4</td><td><input class="optional-score" type="number" min="100" max="200" value="100" inputmode="numeric"></td><td class="subject-score">100,0</td>
           </tr>
-          <tr data-weight="0.3" data-name="Иностранный язык">
-            <td>Иностранный язык</td><td class="weight">0,3</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          <tr data-weight="0.3" data-name="Іноземна мова">
+            <td>Іноземна мова</td><td class="weight">0,3</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
           </tr>
-          <tr data-weight="0.3" data-name="Химия">
-            <td>Химия</td><td class="weight">0,3</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          <tr data-weight="0.3" data-name="Хімія">
+            <td>Хімія</td><td class="weight">0,3</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
           </tr>
-          <tr data-weight="0.2" data-name="Биология">
-            <td>Биология</td><td class="weight">0,2</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          <tr data-weight="0.2" data-name="Біологія">
+            <td>Біологія</td><td class="weight">0,2</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
           </tr>
-          <tr data-weight="0.2" data-name="Украинская литература">
-            <td>Украинская литература</td><td class="weight">0,2</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          <tr data-weight="0.2" data-name="Українська література">
+            <td>Українська література</td><td class="weight">0,2</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
           </tr>
-          <tr data-weight="0.2" data-name="География">
-            <td>География</td><td class="weight">0,2</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          <tr data-weight="0.2" data-name="Географія">
+            <td>Географія</td><td class="weight">0,2</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
           </tr>
         </tbody>
       </table>
 
-      <label class="checkbox-row"><input id="priority" type="checkbox"> Указал эту специальность приоритетом № 1 или 2 (калькулятор добавит коэффициент 1,02)</label>
+      <label class="checkbox-row"><input id="priority" type="checkbox"> Ця спеціальність має пріоритет № 1 або 2 (калькулятор додасть коефіцієнт 1,02)</label>
 
       <div class="score">
-        <div class="field-label">Твой примерный конкурсный балл</div>
+        <div class="field-label">Твій орієнтовний конкурсний бал</div>
         <div class="score-value" id="scoreValue">100,0</div>
-        <div class="score-line">Наибольший результат с предметом: <strong id="bestVariant">Физика.</strong></div>
-        <div class="threshold" id="threshold">Выше порога 100 (контракт), но ниже 130 (бюджет)</div>
+        <div class="score-line">Найвищий результат із предметом: <strong id="bestVariant">Фізика.</strong></div>
+        <div class="threshold" id="threshold">Вище орієнтира 100 для контракту, але нижче 130 для бюджету</div>
       </div>
     </section>
 
-    <p class="footnote">Пороги 100 для контракта и 130 для бюджета — только ориентиры по данным 2026 года. Даже балл выше порога не гарантирует зачисление: результат зависит от правил года и конкурса.</p>
+    <p class="footnote">Орієнтири 100 для контракту та 130 для бюджету наведені за даними 2026 року. Бал вище орієнтира не гарантує вступу: результат залежить від правил року та конкурсу.</p>
 
     <section class="card formula-card">
-      <h2>Как понять результат</h2>
-      <p>Калькулятор берёт введённые баллы и веса предметов, затем показывает вариант на выбор с самым высоким расчётным результатом.</p>
-      <p>Результат приблизительный: правила поступления на 2027 год ещё не утверждены, а проходной балл меняется от года к году. Перед подачей документов проверь данные на официальном сайте выбранного университета.</p>
+      <h2>Як зрозуміти результат</h2>
+      <p>Калькулятор враховує введені бали та вагу предметів, а потім показує предмет на вибір, з яким розрахунковий результат найвищий.</p>
+      <p>Результат приблизний: правила вступу на 2027 рік ще не затверджені, а прохідний бал змінюється щороку. Перед поданням документів перевір інформацію на офіційному сайті обраного університету.</p>
     </section>
   </main>
 
@@ -382,7 +382,7 @@
 
       if (bestScore < 0) {
         scoreValue.textContent = "—";
-        bestVariant.textContent = "Добавьте предмет на выбор.";
+        bestVariant.textContent = "Додай бал за предмет на вибір.";
         threshold.textContent = "";
         return;
       }
@@ -391,11 +391,11 @@
       scoreValue.textContent = result.toFixed(1).replace(".", ",");
       bestVariant.textContent = bestName + ".";
       if (result >= 130) {
-        threshold.textContent = "Не ниже 130 (бюджет)";
+        threshold.textContent = "Орієнтир 130 для бюджету досягнуто";
       } else if (result >= 100) {
-        threshold.textContent = "Выше порога 100 (контракт), но ниже 130 (бюджет)";
+        threshold.textContent = "Вище орієнтира 100 для контракту, але нижче 130 для бюджету";
       } else {
-        threshold.textContent = "Ниже порога 100 (контракт)";
+        threshold.textContent = "Нижче орієнтира 100 для контракту";
       }
     }
 
