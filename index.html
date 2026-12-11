@@ -3,25 +3,399 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Как считать баллы для поступления</title>
+  <meta name="theme-color" content="#101a34">
+  <title>Калькулятор конкурсного балла</title>
   <style>
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      background: #e9eef5;
+    :root {
+      color-scheme: dark;
+      --bg: #101a34;
+      --panel: #1a2750;
+      --panel-2: #17233f;
+      --text: #edf2ff;
+      --muted: #b8c3df;
+      --blue: #7891ff;
+      --blue-strong: #586eff;
+      --border: #293b70;
+      --warning: #a87628;
     }
-    .pdf {
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .shell {
+      width: min(820px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 58px 0 72px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 38px;
+      line-height: 1.12;
+      letter-spacing: -1px;
+    }
+    .subtitle {
+      max-width: 660px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .theme-btn {
+      width: 58px;
+      height: 38px;
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #1a2a56;
+      color: #edf2ff;
+      cursor: pointer;
+      box-shadow: none;
+    }
+    .notice {
+      margin: 22px 0 26px;
+      padding: 11px 14px;
+      border-left: 4px solid #ffc85a;
+      border-radius: 5px;
+      background: var(--warning);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: rgba(25, 38, 79, 0.92);
+      box-shadow: 0 12px 28px rgba(3, 8, 28, 0.08);
+    }
+    .calculator { padding: 18px 22px 18px; }
+    .top-fields {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .field label {
       display: block;
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    select, input {
       width: 100%;
-      height: 100%;
-      border: 0;
+      height: 40px;
+      border: 1px solid #36508a;
+      border-radius: 7px;
+      background: #1c2a5a;
+      color: var(--text);
+      font: inherit;
+      padding: 0 11px;
+      outline: none;
+    }
+    select:focus, input:focus {
+      border-color: #718aff;
+      box-shadow: 0 0 0 3px rgba(113, 138, 255, 0.12);
+    }
+    .table { width: 100%; border-collapse: collapse; }
+    .table th {
+      height: 42px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .table th:not(:first-child), .table td:not(:first-child) {
+      text-align: center;
+    }
+    .table th:first-child, .table td:first-child { width: 31%; }
+    .table th:nth-child(2), .table td:nth-child(2) { width: 22%; }
+    .table th:nth-child(3), .table td:nth-child(3) { width: 22%; }
+    .table th:nth-child(4), .table td:nth-child(4) { width: 25%; }
+    .table td {
+      height: 57px;
+      border-bottom: 1px solid rgba(91, 111, 163, 0.42);
+      padding: 8px 7px;
+      font-size: 14px;
+    }
+    .table tr:last-child td { border-bottom: 0; }
+    .table input {
+      width: 90px;
+      margin: 0 auto;
+    }
+    .table input:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 16px 0 14px;
+      color: #dbe3fb;
+      font-size: 13px;
+    }
+    .checkbox-row input {
+      width: 13px;
+      height: 13px;
+      accent-color: #586eff;
+    }
+    .score {
+      border-top: 1px solid var(--border);
+      padding-top: 13px;
+    }
+    .score-value {
+      color: #7e96ff;
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 800;
+    }
+    .score-line {
+      margin-top: 9px;
+      font-size: 15px;
+    }
+    .threshold {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footnote {
+      margin: 16px 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .formula-card {
+      margin-top: 26px;
+      padding: 21px 22px 24px;
+    }
+    .formula-card h2 { margin-bottom: 14px; }
+    .formula-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .formula {
+      padding: 13px 15px;
+      border-radius: 7px;
+      background: #17213b;
+      color: #edf2ff;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+    .formula-note { margin-top: 12px !important; }
+    body.light {
+      --bg: #eef3ff;
+      --panel: #ffffff;
+      --panel-2: #f4f7ff;
+      --text: #17213f;
+      --muted: #5a6685;
+      --border: #ccd5ec;
+      background: var(--bg);
+    }
+    body.light .card { background: var(--panel); }
+    body.light select, body.light input {
+      background: #fff;
+      border-color: #bac6e3;
+      color: #17213f;
+    }
+    body.light .theme-btn { background: #fff; color: #17213f; border-color: #ccd5ec; }
+    body.light .formula { background: #eef2fb; }
+    body.light .notice { color: #fff; }
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 20px, 820px); padding-top: 28px; }
+      h1 { font-size: 29px; }
+      .top-fields { grid-template-columns: 1fr 1fr; }
+      .calculator { padding: 14px 12px; }
+      .table th { font-size: 11px; }
+      .table td { height: 62px; padding-left: 3px; padding-right: 3px; }
+      .table input { width: 68px; padding: 0 6px; }
+      .table th:first-child, .table td:first-child { width: 31%; }
     }
   </style>
 </head>
 <body>
-  <iframe class="pdf" src="admission-guide.pdf" title="Как считать баллы для поступления">
-    <a href="admission-guide.pdf">Открыть PDF</a>
-  </iframe>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Поступаем на программиста</h1>
+        <p class="subtitle">Луцк, ЛНТУ и ВНУ, поступление 2027. Посчитай свой конкурсный балл, сравни предметы на выбор и разберись, что значат названия специальностей.</p>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Переключить тему">Тема</button>
+    </header>
+
+    <div class="notice"><strong>Важно.</strong> Правила 2027 года не утверждены. Все цифры взяты из кампании 2026 и показывают, как было. Перед подачей заявлений сверяй всё на официальных сайтах (ВНУ).</div>
+
+    <h2>Калькулятор конкурсного балла</h2>
+    <section class="card calculator" aria-label="Калькулятор">
+      <div class="top-fields">
+        <div class="field">
+          <label for="profile">Специальность</label>
+          <select id="profile">
+            <option value="0.3,0.3,0.2,0.2,Математика">Математика (ЕГЭ)</option>
+            <option value="0.4,0.3,0.2,0.1,Физика">Физика</option>
+            <option value="0.35,0.25,0.2,0.2,Информатика">Информатика</option>
+            <option value="0.3,0.2,0.3,0.2,История">История Украины</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="scoreUkr">Украинский язык</label>
+          <input id="scoreUkr" type="number" min="100" max="200" value="100" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="scoreMath">Математика</label>
+          <input id="scoreMath" type="number" min="100" max="200" value="100" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="scoreHistory">История Украины</label>
+          <input id="scoreHistory" type="number" min="100" max="200" value="100" inputmode="numeric">
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Предмет на выбор</th>
+            <th>Вес</th>
+            <th>Твой балл (если сдавал бы его)</th>
+            <th>Конкурсный балл</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-weight="0.4" data-name="Физика">
+            <td>Физика</td><td class="weight">0,4</td><td><input class="optional-score" type="number" min="100" max="200" value="100" inputmode="numeric"></td><td class="subject-score">100,0</td>
+          </tr>
+          <tr data-weight="0.3" data-name="Иностранный язык">
+            <td>Иностранный язык</td><td class="weight">0,3</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          </tr>
+          <tr data-weight="0.3" data-name="Химия">
+            <td>Химия</td><td class="weight">0,3</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          </tr>
+          <tr data-weight="0.2" data-name="Биология">
+            <td>Биология</td><td class="weight">0,2</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          </tr>
+          <tr data-weight="0.2" data-name="Украинская литература">
+            <td>Украинская литература</td><td class="weight">0,2</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          </tr>
+          <tr data-weight="0.2" data-name="География">
+            <td>География</td><td class="weight">0,2</td><td><input class="optional-score" type="number" min="100" max="200" value="" inputmode="numeric"></td><td class="subject-score">—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <label class="checkbox-row"><input id="priority" type="checkbox"> Эта специальность стоит у меня на приоритете 1 или 2 (даёт ТК 1,02)</label>
+
+      <div class="score">
+        <div class="score-value" id="scoreValue">100,0</div>
+        <div class="score-line">Лучший вариант: <strong id="bestVariant">Физика.</strong></div>
+        <div class="threshold" id="threshold">Выше порога 100 (контракт), но ниже 130 (бюджет)</div>
+      </div>
+    </section>
+
+    <p class="footnote">Региональный коэффициент для Луцка равен 1. Для IT отраслевой коэффициент равен 1. Калькулятор считает по формуле 2026 года.</p>
+
+    <section class="card formula-card">
+      <h2>Как это считается</h2>
+      <p>Вас показывает, насколько предметы важны для специальности. Для программы математика весит 0,5, а история 0,2; лишние 10 баллов по математике по калькулятору сильнее, чем по истории.</p>
+      <div class="formula">КБ = (К1·І1 + К2·І2 + К3·І3 + К4·І4 + К4·Імакс) / (К1+К2+К3+К4) × ТК × РК</div>
+      <p class="formula-note">П1 — твой балл, К — все предмета, К4макс — самый большой вес среди предметов на выбор (для ИТ это физика, 0,4). Итог не больше 200.</p>
+    </section>
+  </main>
+
+  <script>
+    const profile = document.getElementById("profile");
+    const priority = document.getElementById("priority");
+    const coreInputs = [
+      document.getElementById("scoreUkr"),
+      document.getElementById("scoreMath"),
+      document.getElementById("scoreHistory")
+    ];
+    const optionalInputs = [...document.querySelectorAll(".optional-score")];
+    const scoreValue = document.getElementById("scoreValue");
+    const bestVariant = document.getElementById("bestVariant");
+    const threshold = document.getElementById("threshold");
+
+    function number(value) {
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function calculate() {
+      const ukr = number(coreInputs[0].value);
+      const math = number(coreInputs[1].value);
+      const history = number(coreInputs[2].value);
+      let base;
+
+      if (profile.selectedIndex === 1) {
+        base = ukr * 0.2 + math * 0.4 + history * 0.1 + 100 * 0.3;
+      } else if (profile.selectedIndex === 2) {
+        base = ukr * 0.2 + math * 0.35 + history * 0.2 + 100 * 0.25;
+      } else if (profile.selectedIndex === 3) {
+        base = ukr * 0.3 + math * 0.2 + history * 0.3 + 100 * 0.2;
+      } else {
+        base = ukr * 0.25 + math * 0.35 + history * 0.2 + 100 * 0.2;
+      }
+
+      let bestScore = -1;
+      let bestName = "";
+      document.querySelectorAll(".table tbody tr").forEach((row) => {
+        const input = row.querySelector(".optional-score");
+        const score = number(input.value);
+        const subjectWeight = Number(row.dataset.weight);
+        const subjectScore = score > 0
+          ? (base + score * subjectWeight) / 1.4
+          : 0;
+        row.querySelector(".subject-score").textContent = score > 0
+          ? subjectScore.toFixed(1).replace(".", ",")
+          : "—";
+        if (score > 0 && subjectScore > bestScore) {
+          bestScore = subjectScore;
+          bestName = row.dataset.name;
+        }
+      });
+
+      if (bestScore < 0) {
+        scoreValue.textContent = "—";
+        bestVariant.textContent = "Добавьте предмет на выбор.";
+        threshold.textContent = "";
+        return;
+      }
+
+      let result = Math.min(200, bestScore * (priority.checked ? 1.02 : 1));
+      scoreValue.textContent = result.toFixed(1).replace(".", ",");
+      bestVariant.textContent = bestName + ".";
+      if (result >= 130) {
+        threshold.textContent = "Не ниже 130 (бюджет)";
+      } else if (result >= 100) {
+        threshold.textContent = "Выше порога 100 (контракт), но ниже 130 (бюджет)";
+      } else {
+        threshold.textContent = "Ниже порога 100 (контракт)";
+      }
+    }
+
+    profile.addEventListener("change", calculate);
+    priority.addEventListener("change", calculate);
+    [...coreInputs, ...optionalInputs].forEach((input) => {
+      input.addEventListener("input", calculate);
+    });
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+    });
+    calculate();
+  </script>
 </body>
 </html>
